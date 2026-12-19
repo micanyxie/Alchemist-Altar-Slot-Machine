@@ -1,0 +1,567 @@
+/* backround */
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px 0; /* Adds some breathing room on top and bottom */
+    align-items: flex-start;
+    overflow-x: hidden; /* no horizontal scroll*/
+    position: relative;
+    background-color: #06020d;
+    /* bg image */
+    background-image: 
+        linear-gradient(30deg, #130a24 12%, transparent 12.5%, transparent 87%, #130a24 87.5%, #130a24),
+        linear-gradient(150deg, #130a24 12%, transparent 12.5%, transparent 87%, #130a24 87.5%, #130a24),
+        linear-gradient(30deg, #130a24 12%, transparent 12.5%, transparent 87%, #130a24 87.5%, #130a24),
+        linear-gradient(150deg, #130a24 12%, transparent 12.5%, transparent 87%, #130a24 87.5%, #130a24),
+        linear-gradient(60deg, #1d0f36 25%, transparent 25.5%, transparent 75%, #1d0f36 75.5%, #1d0f36),
+        linear-gradient(60deg, #1d0f36 25%, transparent 25.5%, transparent 75%, #1d0f36 75.5%, #1d0f36);
+    background-size: 40px 70px;
+    background-position: 0 0, 0 0, 20px 35px, 20px 35px, 0 0, 20px 35px;
+}
+
+body::before {
+    content: '';
+    position: fixed; /* Keeps the shadow in place while you scroll */
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at center, transparent 20%, rgba(2, 1, 5, 0.95) 90%);
+    pointer-events: none;
+    z-index: 0;
+}
+/* the drifting neon dots sa bg */
+body::after {
+    content: '';
+    position: fixed; /* Keeps the magic grid in place while you scroll */
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.45;
+    background-image: 
+        radial-gradient(circle, #ff00ff 1px, transparent 1px),
+        radial-gradient(circle, #00ffff 1.5px, transparent 1.5px),
+        radial-gradient(circle, #aa80ff 2px, transparent 2px);
+    background-size: 120px 120px, 180px 180px, 240px 240px;
+    background-position: 0 0, 40px 60px, 130px 20px;
+    animation: driftArcane 25s infinite linear;
+}
+
+/* mover sa neon dots sa bg */
+@keyframes driftArcane {
+    0% { transform: translateY(0) scale(1); filter: hue-rotate(0deg); }
+    50% { transform: translateY(-40px) translateX(20px) scale(1.05); filter: hue-rotate(45deg); }
+    100% { transform: translateY(0) scale(1); filter: hue-rotate(0deg); }
+}
+
+
+/* DESKTOP INTERFACE WRAPPER LAYOUT */
+.desktop-dashboard {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 30px;
+    max-width: 1240px;
+    width: 95%;
+    margin: auto;
+    z-index: 10;
+}
+
+/* SIDE DASHBOARD MODULE WINGS */
+.dashboard-wing {
+    flex: 1;
+    background: linear-gradient(135deg, #130f1c 0%, #1c1729 100%);
+    border: 3px solid #4a3b66;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(170, 128, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+}
+
+.wing-header {
+    background: #09070f;
+    border-bottom: 2px solid #aa80ff;
+    padding: 8px;
+    text-align: center;
+    color: #fff;
+    font-size: 14px;
+    font-weight: bold;
+    text-shadow: 0 0 8px #aa80ff;
+    letter-spacing: 2px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+.wing-footer {
+    font-size: 11px;
+    color: #5c4d7d;
+    text-align: center;
+    border-top: 1px solid rgba(74, 59, 102, 0.4);
+    padding-top: 10px;
+    line-height: 1.4;
+}
+
+/* Wing Content Elements */
+.ledger-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ledger-item {
+    background: #050308;
+    border: 1px solid #33264d;
+    padding: 12px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.formula-title {
+    color: #ffb3ff;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.formula-value {
+    color: #00ffff;
+    font-family: monospace;
+    font-weight: bold;
+    text-shadow: 0 0 5px #00ffff;
+}
+
+.archive-log {
+    background: #050308;
+    border: 1px solid #33264d;
+    border-radius: 8px;
+    padding: 15px;
+    color: #b3a0db;
+    font-size: 12px;
+    line-height: 1.6;
+    flex-grow: 1;
+    margin-bottom: 15px;
+}
+
+.archive-log p {
+    margin: 0 0 12px 0;
+}
+
+.archive-log strong {
+    color: #ffaa00;
+}
+
+
+/* --- ARCANE ALTAR MACHINE FRAME  --- */
+.slot-cabinet {
+    width: 540px;
+    max-width: 100%; /* NEW: Allows it to shrink on small screens */
+    padding: 25px;
+    background: linear-gradient(135deg, #1b1724 0%, #2e263d 50%, #100d17 100%);
+    border-radius: 30px;
+    border: 6px solid #aa80ff;
+    box-shadow: 0 30px 100px rgba(0, 0, 0, 0.9), 0 0 60px rgba(170, 128, 255, 0.3);
+    box-sizing: border-box;
+    position: relative;
+    z-index: 10;
+}
+
+.cabinet-header {
+    background: #0d0a14;
+    border: 3px solid #00ffff;
+    padding: 10px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+    margin-bottom: 15px;
+}
+
+.marquee-text {
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    text-shadow: 0 0 8px #fff, 0 0 15px #00ffff;
+    letter-spacing: 3px;
+}
+
+/* Old Payout Panel - Hidden in favor of Left Wing Ledger */
+.payout-panel {
+    display: none;
+}
+
+/* --- THE RUNED SCREEN AREA --- */
+.reel-screen {
+    background: #110d1a;
+    padding: 20px 10px;
+    border-radius: 10px;
+    border: 4px solid #000;
+    position: relative;
+    box-shadow: inset 0 0 35px #000;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.magic-shimmer {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, rgba(0, 255, 255, 0.1) 0%, rgba(255, 0, 255, 0.1) 100%);
+    z-index: 5;
+    pointer-events: none;
+}
+
+.reel-container {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+/* Scaled up reels to match new cabinet width */
+.reel {
+    width: 140px;
+    height: 140px;
+    background: #1a1526;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.9);
+    border: 3px solid #4a3b66;
+    overflow: hidden;
+}
+
+.reel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.1s;
+    filter: drop-shadow(0 0 5px rgba(170, 128, 255, 0.5));
+}
+
+.payline-wire {
+    position: absolute;
+    top: 50%; left: 0; right: 0;
+    height: 2px;
+    background: rgba(0, 255, 255, 0.5);
+    box-shadow: 0 0 8px #00ffff;
+    z-index: 3;
+}
+
+
+/* --- WINNING POPUP MODAL STYLES --- */
+.win-modal {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(10, 5, 20, 0.95);
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    animation: modalSlide 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.win-modal.hidden {
+    display: none !important;
+}
+
+@keyframes modalSlide {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.modal-glow {
+    position: absolute;
+    width: 100px; height: 100px;
+    background: #ff00ff;
+    border-radius: 50%;
+    filter: blur(40px);
+    opacity: 0.6;
+    z-index: -1;
+    animation: corePulse 1s alternate infinite ease-in-out;
+}
+
+@keyframes corePulse {
+    0% { transform: scale(1); opacity: 0.4; }
+    100% { transform: scale(1.5); opacity: 0.8; }
+}
+
+.modal-title {
+    color: #ffaa00;
+    font-size: 22px;
+    margin: 0 0 10px 0;
+    text-shadow: 0 0 10px #ffaa00, 0 0 20px #ff0000;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.modal-text {
+    font-size: 18px;
+    font-weight: bold;
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff;
+    margin-bottom: 20px;
+    font-family: monospace;
+}
+
+.modal-btn {
+    background: linear-gradient(135deg, #00ffff 0%, #0088cc 100%);
+    color: #000;
+    border: 2px solid white;
+    font-family: monospace;
+    font-weight: bold;
+    padding: 10px 20px;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 6px;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+    transition: transform 0.1s;
+}
+
+.modal-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px #00ffff;
+}
+
+
+/* --- PARTICLES SYSTEM LAYER --- */
+#particle-container {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 15;
+}
+
+.rune-particle {
+    position: absolute;
+    font-size: 24px;
+    color: #00ffff;
+    text-shadow: 0 0 8px #00ffff;
+    pointer-events: none;
+    animation: particleFly 1.2s forwards cubic-bezier(0.1, 0.8, 0.3, 1);
+}
+
+@keyframes particleFly {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 1; scale: 1; }
+    100% { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; scale: 0.4; }
+}
+
+
+/* --- GLOWING HUD DISPLAYS --- */
+.digital-hud {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.hud-box {
+    flex: 1;
+    background: #050308;
+    border: 2px solid #4a3b66;
+    padding: 6px;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.hud-label {
+    font-size: 10px;
+    color: #aa80ff;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+    font-weight: bold;
+}
+
+.hud-digits {
+    font-size: 24px;
+    font-weight: bold;
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff;
+}
+
+
+/* --- THE INTERACTIVE DECK --- */
+.control-deck {
+    background: #09070f;
+    border: 3px solid #aa80ff;
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.bet-button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.deck-btn {
+    border: none;
+    font-family: serif;
+    font-weight: bold;
+    padding: 8px 12px;
+    font-size: 11px;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #000;
+}
+
+.deck-btn:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+.purple-btn { background: #7a46e6; color: #fff; }
+.gold-btn { background: #ffaa00; color: #000; }
+
+.magic-spin-btn {
+    background: radial-gradient(circle, #ff00ff 0%, #660066 100%);
+    color: white;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    font-size: 16px;
+    font-weight: bold;
+    border: 2px solid #ffb3ff;
+    box-shadow: 0 0 15px #ff00ff, 0 6px 0 #330033;
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+.magic-spin-btn:active:not(:disabled) {
+    transform: translateY(6px);
+    box-shadow: 0 0px 0 #330033, 0 0 10px #ff00ff;
+}
+
+.deck-btn:disabled, .magic-spin-btn:disabled {
+    opacity: 0.2;
+    cursor: not-allowed;
+}
+
+/* --- CABINET SHAKE ANIMATION --- */
+@keyframes cabinetShake {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    10% { transform: translate(-1px, -2px) rotate(-1deg); }
+    20% { transform: translate(-3px, 0px) rotate(1deg); }
+    30% { transform: translate(3px, 2px) rotate(0deg); }
+    40% { transform: translate(1px, -1px) rotate(1deg); }
+    50% { transform: translate(-1px, 2px) rotate(-1deg); }
+    60% { transform: translate(-3px, 1px) rotate(0deg); }
+    70% { transform: translate(3px, 1px) rotate(-1deg); }
+    80% { transform: translate(-1px, -1px) rotate(1deg); }
+    90% { transform: translate(1px, 2px) rotate(0deg); }
+    100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+.shake {
+    animation: cabinetShake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* --- FLOATING RPG MANA TEXT --- */
+.floating-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 36px;
+    font-weight: bold;
+    font-family: monospace;
+    pointer-events: none;
+    z-index: 25;
+    animation: floatUp 1.2s forwards ease-out;
+}
+
+@keyframes floatUp {
+    0% { transform: translate(-50%, -30%) scale(0.5); opacity: 0; }
+    20% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+    100% { transform: translate(-50%, -150%) scale(1); opacity: 0; }
+}
+
+.text-win { 
+    color: #00ffff; 
+    text-shadow: 0 0 10px #00ffff, 0 0 20px #000; 
+}
+
+.text-lose { 
+    color: #ff0055; 
+    text-shadow: 0 0 10px #ff0055, 0 0 20px #000; 
+}
+
+
+/* --- TRAY AND ANIMATIONS --- */
+.coin-tray {
+    background: #0d0a14;
+    border: 4px solid #33264d;
+    border-radius: 8px;
+    padding: 8px;
+}
+
+.status-text {
+    font-size: 11px !important;
+    color: #ff00ff !important;
+    text-shadow: 0 0 8px #ff00ff !important;
+}
+
+@keyframes portalSpin {
+    0% { transform: scale(1) rotate(0deg); filter: hue-rotate(0deg) blur(0px); }
+    50% { transform: scale(0.9) rotate(180deg); filter: hue-rotate(90deg) blur(3px); }
+    100% { transform: scale(1) rotate(360deg); filter: hue-rotate(0deg) blur(0px); }
+}
+
+.spinning img {
+    animation: portalSpin 0.15s infinite linear;
+}
+
+@keyframes alchemySuccess {
+    0%, 100% { border-color: #4a3b66; box-shadow: none; }
+    50% { border-color: #ffaa00; box-shadow: 0 0 25px #ffaa00; background: #3a2f1d; }
+}
+
+.winner {
+    animation: alchemySuccess 0.4s ease infinite;
+}
+
+/* --- RESPONSIVE FALLBACK --- */
+/* If the display view falls to portrait or smaller tabs, collapse wings gracefully */
+/* --- RESPONSIVE FALLBACK --- */
+@media (max-width: 1024px) {
+    .desktop-dashboard {
+        flex-direction: column;
+        align-items: center;
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+    .dashboard-wing {
+        width: 540px;
+        max-width: 100%;
+    }
+}
+
+/* Mobile Screen Scaling */
+@media (max-width: 600px) {
+    .desktop-dashboard {
+        gap: 15px;
+    }
+    .slot-cabinet, .dashboard-wing {
+        padding: 15px;
+        border-width: 3px;
+    }
+    .reel {
+        width: 80px;  /* Shrinks reels for mobile */
+        height: 80px; 
+    }
+    .magic-spin-btn {
+        width: 80px; /* Shrinks button for mobile */
+        height: 80px;
+        font-size: 14px;
+    }
+    .hud-digits {
+        font-size: 18px;
+    }
+}

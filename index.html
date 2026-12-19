@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Alchemist's Fortune Slot Altar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Container para sa dynamic bg -->
+    <div id="particle-container"></div>
+
+    <!-- DESKTOP VIEW -->
+    <div class="desktop-dashboard">
+
+        <!-- LEFT: payout legend -->
+        <div class="dashboard-wing">
+            <div class="wing-header">✨ FORMULA LEDGER ✨</div>
+            <div class="ledger-list">
+                <div class="ledger-item">
+                    <span class="formula-title">🧪 Elixir Trio</span>
+                    <span class="formula-value">30x Bet</span>
+                </div>
+                <div class="ledger-item">
+                    <span class="formula-title">📖 Spellbook Trio</span>
+                    <span class="formula-value">20x Bet</span>
+                </div>
+                <div class="ledger-item">
+                    <span class="formula-title">💎 Crystal Trio</span>
+                    <span class="formula-value">10x Bet</span>
+                </div>
+            </div>
+            <div class="wing-footer">Align elements across the center matrix line to successfully extract raw mana.
+            </div>
+        </div>
+
+        <!-- CENTER ASSEMBLY: slot machine -->
+        <div class="slot-cabinet">
+
+            <div class="cabinet-header">
+                <div class="marquee-text">✨ THE ARCANE ALTAR ✨</div>
+            </div>
+
+            <!-- The Reel Window -->
+            <div class="reel-screen">
+                <!-- Shimmer effct -->
+                <div class="magic-shimmer"></div>
+
+                <div class="reel-container">
+                    <div id="reel1" class="reel"><img src="images/elixir.jpeg" alt="elixir"></div>
+                    <div id="reel2" class="reel"><img src="images/spellbook.jpeg" alt="spellbook"></div>
+                    <div id="reel3" class="reel"><img src="images/crystal.jpeg" alt="crystal"></div>
+                </div>
+
+                <div class="payline-wire"></div>
+
+                <!-- WIN MODAL POPUP -->
+                <div id="win-modal" class="win-modal hidden">
+                    <div class="modal-glow"></div>
+                    <h2 class="modal-title">✨ALCHEMY SUCCESS✨</h2>
+                    <div id="modal-payout-text" class="modal-text">MANA CHARGED +50</div>
+                    <button class="modal-btn" onclick="collectReward()">COLLECT REWARD</button>
+                </div>
+            </div>
+
+            <!-- current money ug current bet -->
+            <div class="digital-hud">
+                <div class="hud-box">
+                    <div class="hud-label">MANA RESERVES</div>
+                    <div id="coin-display" class="hud-digits">100</div>
+                </div>
+                <div class="hud-box">
+                    <div class="hud-label">SPELL INTENSITY</div>
+                    <div id="bet-display" class="hud-digits">1</div>
+                </div>
+            </div>
+
+            <!-- Bets & Spin -->
+            <div class="control-deck">
+                <div class="bet-button-group">
+                    <button class="deck-btn purple-btn" onclick="changeBet(1)">MANA 1x</button>
+                    <button class="deck-btn purple-btn" onclick="changeBet(5)">MANA 5x</button>
+                    <button class="deck-btn gold-btn" onclick="maxBet()">OVERCHARGE</button>
+                </div>
+                <!-- Sound Toggle Button -->
+                <button class="deck-btn" id="mute-btn" onclick="toggleAudio()"
+                    style="background: #33264d; color: #00ffff; height: 40px; margin: auto 10px;">🔊 SOUND ON</button>
+
+                <button class="magic-spin-btn" id="spin-button" onclick="spin()">CAST</button>
+            </div>
+
+            <!-- Log Message Tray -->
+            <div class="coin-tray">
+                <div class="tray-inner">
+                    <div id="banner" class="marquee-text status-text">CHANNEL YOUR MANA TO CAST A SPELL</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT: Tutorial and info -->
+        <div class="dashboard-wing">
+            <div class="wing-header">📖 RUNIC ARCHIVE 📖</div>
+            <div class="archive-log">
+                <p><strong>System Status:</strong> Ready</p>
+                <p><strong>Arcane Protocol:</strong> Select your desired mana level using the control deck modules, then
+                    hit <em>CAST</em> to transmit the spell matrix.</p>
+                <p><strong>Warning:</strong> Total loss of Mana Reserves will trap the system operator within a
+                    catatonic state.</p>
+            </div>
+            <div class="wing-footer">&copy; 2026 The Alchemist's Fortune Slot Altar</div>
+        </div>
+
+    </div>
+
+    <!-- --- Sound effects --- -->
+    <div id="audio-container" style="display: none;">
+        <!-- Looping Bg sound -->
+        <audio id="audio-bgm" loop>
+            <source src="sounds/bgm.mp3" type="audio/mpeg">
+        </audio>
+        <!-- Action Sound Effects -->
+        <audio id="audio-spin">
+            <source src="sounds/spin.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="audio-win">
+            <source src="sounds/win.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="audio-youwin">
+            <source src="sounds/youwin.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="audio-lose">
+            <source src="sounds/lose.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="audio-jackpot">
+            <source src="sounds/jackpot.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
